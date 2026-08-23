@@ -12,6 +12,7 @@
 - [[Journal 2026-08-19: Confirmation Sealing|Journal-2026-08-19-Confirmation-Sealing]]
 - [[Journal 2026-08-20: Confirmation Circular Gate|Journal-2026-08-20-Confirmation-Circular-Gate]]
 - [[Journal 2026-08-22: Wiki Migration|Journal-2026-08-22-Wiki-Migration]]
+- [[Journal 2026-08-22: Connected Research Narrative|Journal-2026-08-22-Connected-Research-Narrative]]
 - [[Primary Floor Decision]]
 - [[Evidence Ledger]]
 - [[Runtime Failure Lab Notes]]

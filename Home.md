@@ -24,7 +24,9 @@ being mistaken for a successful experiment.
 
 ## Current status
 
-Updated 2026-07-31.
+Updated 2026-08-22 from the linked J-Lab journals. The project-state file named
+by older Wiki prose is absent from this workspace, so journal-derived status is
+attributed rather than presented as a fresh artifact review.
 
 | Layer of work | Current state |
 |---|---|
@@ -34,25 +36,26 @@ Updated 2026-07-31.
 | Stage 2b design | Dual-floor, fully crossed 8 donor by 8 broken-map structure ratified |
 | Stage 2b implementation | Recovered and CPU/static tested |
 | Real model/lens compatibility | Established for the bounded excluded-input T4 smoke |
-| 20-prompt pilot | Operationally complete; publication-workflow E4, scientific evidence class 1 |
-| Pilot result | Sensitivity signal positive; preregistered robust result undefined |
-| Thresholds and decision | Threshold derivation unavailable; no pilot pass/fail decision |
-| Artifact custody | Retained at pilot completion, never transferred, and later absent from the active Colab runtime; reset or replacement is plausible, but unproven |
-| Mechanism audit | Frozen diagnostic merged; prompt-level audit not run because both exact runtime inputs were absent |
-| 180-prompt confirmation | Publicly specified, but runtime-sealed, unaccessed, and unauthorized |
+| 20-prompt pilot | Sensitivity signal positive; required primary result undefined |
+| 200-prompt pilot | The Aug. 19 journal records defined positive effects on both floors at all four tested layers; thresholds were not ratified in advance |
+| Confirmation preparation | The Aug. 19 sealing journal records frozen thresholds, a sealed 180-prompt set, and execution authorization |
+| Confirmation attempt | The Aug. 20 journal records a circular gate that re-derived thresholds from confirmation data; no valid verdict exists |
+| Current scientific boundary | Promising pilot evidence class 1; J-space is not yet a confirmed instrument or an IWMT, Thoughtseed, global-workspace, or consciousness result |
+| Primary artifact coverage here | Not re-accessed during this Wiki rewrite; status is attributed to the published journals |
 
-After two safe integration failures, a third exact-hash-authorized smoke
-established bounded Qwen/Jacobian Lens compatibility on a T4. The separately
-authorized pilot then completed. Its sensitivity floor was positive at all four
-layers, but the primary floor had only two eligible arithmetic-completion prompts
-against a minimum of three, so all primary inferences were undefined. Confirmation
-remains blocked; see [[Stage 2b Pilot Result]].
+The [[Journal 2026-08-19: 200-Prompt Pilot|Journal-2026-08-19-200-Prompt-Pilot]]
+records that scaling the pilot to 200 prompts produced defined, positive effects
+on both floors at all four tested layers. Because the passing bars were not
+ratified before that pilot, the result could inform a later confirmation but
+could not confirm itself.
 
-The next question is why the primary floor excluded two arithmetic prompts.
-The diagnostic code is reviewed and merged, but the transient Colab artifact was
-absent from the later active runtime before it could be read. That state is
-consistent with a reset or replacement, but the precise lifecycle event is
-unknown. No mechanism has therefore been selected. See [[Primary Floor Decision]].
+The [[Journal 2026-08-19: Confirmation Sealing|Journal-2026-08-19-Confirmation-Sealing]]
+records the later sealing and authorization step. The
+[[Journal 2026-08-20: Confirmation Circular Gate|Journal-2026-08-20-Confirmation-Circular-Gate]]
+then records that the confirmation notebook re-derived its own thresholds from
+the confirmation data. That circular gate invalidated the confirmation path.
+A corrected path would require repair, independent review, resealing, and the
+corresponding authorization before another run.
 
 ## The question in one picture
 

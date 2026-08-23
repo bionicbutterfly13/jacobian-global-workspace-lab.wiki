@@ -30,6 +30,19 @@ Explain the mechanism with the smallest concrete example that still preserves th
 real structure. Use diagrams where relationships matter. Include exact errors,
 but never credentials, tokens, private prompts, or raw evidence artifacts.
 
+Substantive explanatory pages should form a connected narrative rather than a
+set of isolated reference sheets. Begin with a concrete puzzle, introduce a
+technical term only when the reader needs it, follow one example through the
+mechanism, and state where the example or analogy stops matching the real
+system. Preserve the actual vocabulary after defining it in ordinary language.
+
+For every external scholarly claim, cite and link the paper at the sentence it
+supports, using a DOI, versioned arXiv record, or primary publisher page. For
+every local measurement, decision, failure, or authorization claim, link the
+exact J-Lab journal entry being used. Attribute journal-derived statements as
+journal records unless the primary runtime artifact was directly accessed and
+coverage was verified in the current work.
+
 Prefer:
 
 > Torch 2.13 was active while Torchvision 0.26 remained importable. The latter

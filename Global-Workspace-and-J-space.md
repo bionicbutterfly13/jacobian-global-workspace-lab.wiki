@@ -1,119 +1,190 @@
 # Global Workspace and J-space
 
-## The idea
+## The crowded kitchen
 
-A complicated system can contain enormous amounts of local activity without
-making all of it available everywhere. A global workspace is a proposed
-solution: selected information enters a shared format that many downstream
-processes can read and use.
+Imagine a restaurant kitchen at dinner rush. One cook watches the grill. Another
+plates desserts. Someone else counts clean pans. Most of this work stays local.
+The pastry cook does not need the temperature of every steak.
 
-The useful distinction is functional:
+Then smoke appears.
 
-- **Reportable:** the system can express the information.
-- **Controllable:** instructions can summon, hold, or dismiss it.
-- **Reasoning-relevant:** intermediate conclusions can be carried forward.
-- **Flexible:** different operations can use the same representation.
-- **Selective:** only a small fraction of ongoing processing enters the shared
-  format.
+That fact cannot remain local. It must reach the cook, the server, the manager,
+and perhaps the person reaching for the fire extinguisher. A **global workspace**
+is the name for this kind of shared stage: many specialist processes work
+quietly, while a small amount of selected information becomes available to many
+other processes at once.[1]
 
-This does not by itself imply subjective experience. The source research
-explicitly distinguishes functional access from phenomenal consciousness and
-does not claim that transformer models reproduce the full recurrent architecture
-proposed for biological brains.
+The useful question is functional, not mystical:
 
-Primary source:
-[Verbalizable Representations Form a Global Workspace in Language Models](https://transformer-circuits.pub/2026/workspace/index.html).
+> What information can the system report, deliberately manipulate, use in
+> reasoning, carry into a new task, and withhold from routine processing?
 
-## Why J-space might matter
+Anthropic reports evidence for a small set of language-model representations
+with five such properties: verbal report, directed modulation, internal
+reasoning, flexible generalization, and selective engagement.[1][2] The authors
+call the relevant representational subspace **J-space**.
 
-A transformer carries information through a residual-stream vector. The Jacobian
-Lens estimates how a change to an intermediate residual would affect later
-residuals and, after unembedding, future token scores. Averaging those Jacobians
-across positions and contexts aims to isolate a general disposition to verbalize
-a concept rather than a prompt-specific accident.
+They explicitly separate this functional proposal from phenomenal consciousness,
+the felt fact that there is something it is like to have an experience.[1] The
+J-Lab keeps that separation. A shared computational format is not evidence that a
+model feels anything.
 
-For layer `l`, the fitted map is:
+## One question moving through a model
+
+Take a simple prompt:
+
+> What color is the planet fourth from the Sun?
+
+The final answer is easy to read: `red`. The interesting part is what happens
+before the answer appears. Somewhere inside the model, several pieces must line
+up: the ordered planets, the identity of the fourth one, and the color associated
+with Mars.
+
+A transformer carries intermediate information in long lists of numbers called
+**residual-stream vectors**. A residual stream is the model's evolving communal
+scratch space. Each layer reads it, changes it, and hands the result forward.
+Those numbers are useful to the model, but they are not written in human words.
+
+The **Jacobian Lens**, or J-lens, asks a precise counterfactual question:
+
+> If this intermediate vector changed slightly, how would later token scores
+> change?
+
+The mathematical object that answers that first-order question is a **Jacobian**,
+a table of local sensitivities. Anthropic averages these sensitivities across
+contexts to build a layer-specific map. Applying the map to an activation and
+then translating the result through the model's vocabulary produces a ranked
+list of words.[1]
+
+In compact form:
 
 ```text
-J_l = average over prompts and positions of
-      d(final residual) / d(layer-l residual)
+intermediate activation
+        ↓
+context-averaged Jacobian map
+        ↓
+change in later token scores
+        ↓
+ranked verbalizable readout
 ```
 
-Applying `J_l` to an intermediate activation and then unembedding it yields a
-ranked vocabulary readout. The token-indexed directions induced by these maps form
-the Jacobian-Lens frame. The source work defines J-space using sparse,
-non-negative combinations of those directions.
+That readout is not a transcript of a hidden sentence. It is a first-order
+estimate of which verbal concepts the intermediate state is positioned to affect.
+The approximation matters: averaging can erase context, a first-order map can
+miss nonlinear effects, and vocabulary words favor what can be named with tokens.
 
-The hypothesis is that this verbalizable format may also serve as a common
-currency for control, reasoning, and flexible downstream use.
+## The mind-reader problem
 
-## What this project is testing first
+A machine that always prints a plausible word is easy to admire and hard to
+trust. Matrix multiplication will always return numbers. Sorting those numbers
+will always return a top-ranked token. Even a bad instrument can look eloquent.
 
-Before using the readout to study a global workspace, this project asks whether
-the fitted Jacobian map behaves like a genuine measurement instrument.
+The lab therefore asks a less glamorous question before asking what J-space
+means:
 
-Stage 2 showed that its output was neither identical to a cheap baseline nor
-random noise. But the fitted readout did not clearly beat structure-broken
-controls. That left a basic ambiguity:
+> Can we make the lens fail when it ought to fail?
+
+Two traps make that question concrete.
+
+### Trap 1: break the map, preserve its geometry
+
+A **broken map** scrambles the fitted correspondence while preserving important
+geometric properties, including the singular-value spectrum. It is not random
+noise. It is a counterfeit instrument with the same broad size and strength.
+
+If the fitted and broken maps behave alike, the readable output may come from
+generic geometry rather than the learned transport the lens is supposed to
+measure.
+
+### Trap 2: give it the wrong activation
+
+A **wrong activation** comes from another prompt. If the fitted map advances the
+same target equally well for the correct and wrong activations, then the map may
+be imposing its own preferred answer rather than reading the supplied internal
+state.
+
+Crossing the two traps produces four cells:
+
+| Activation | Map | What it asks |
+|---|---|---|
+| Correct | Fitted | Does the intended pair advance the target? |
+| Correct | Broken | What survives without fitted correspondence? |
+| Wrong | Fitted | Does the fitted map help unrelated content too? |
+| Wrong | Broken | What is the matched counterfeit baseline? |
+
+The key quantity is an interaction:
 
 ```text
-meaningful transport
-        versus
-generic consequence of applying a structured layer-sized map
+(correct fitted - correct broken)
+-
+(wrong fitted - wrong broken)
 ```
 
-Stage 2b sharpens the test. It asks whether the fitted map's advantage over a
-geometry-matched broken map is larger for the correct activation than for a wrong
-activation. That interaction is the bridge between “the map produces a readable
-answer” and “the map preserves information specific to this internal state.”
+A positive fitted-over-broken effect is not enough. The advantage must belong to
+the correct activation.
 
-## Relationship between levels of claim
+## What the J-Lab record currently says
+
+The chronology matters because the evidence changed.
+
+The July 20-prompt pilot produced a positive result on one sensitivity floor, but
+the required primary analysis was undefined because too few arithmetic prompts
+survived the preregistered eligibility rule. That result is preserved in
+[[Stage 2b Pilot Result]].
+
+The later [[Journal 2026-08-19: 200-Prompt Pilot|Journal-2026-08-19-200-Prompt-Pilot]]
+records a 200-prompt GPU pilot with defined positive effects at all four tested
+layers on both floors. It also records that the thresholds were not ratified
+before that pilot, so the run could propose a confirmation bar but could not
+confirm itself.
+
+The confirmation materials were then sealed and authorized, as recorded in
+[[Journal 2026-08-19: Confirmation Sealing|Journal-2026-08-19-Confirmation-Sealing]].
+The attempted confirmation did not produce a valid verdict. The
+[[Journal 2026-08-20: Confirmation Circular Gate|Journal-2026-08-20-Confirmation-Circular-Gate]]
+records that the notebook re-derived its thresholds from the confirmation data
+instead of applying the frozen values. That is like taking an exam and setting
+the passing score after seeing your own result.
+
+These statements are based here on the published J-Lab journal entries. This
+rewrite did not independently re-access the retained runtime artifact. The
+current boundary is therefore:
+
+- **Recorded observation:** the 200-prompt journal reports broad, positive pilot
+  effects on both floors.
+- **Recorded failure:** the confirmation journal reports a circular gate that
+  invalidated the confirmation path.
+- **Unknown:** whether a corrected, separately authorized confirmation would
+  clear the frozen bars.
+- **Not established:** that J-space is a robust instrument, a world model, a
+  biological global workspace, or evidence of consciousness.
+
+## The ladder of claims
 
 ```mermaid
 flowchart TD
-    I[Instrument compatibility] --> S[Input-specific transport]
-    S --> R[Reliable J-space readout]
-    R --> F[Functional workspace experiments]
-    F --> T[Claims about report, control, reasoning, flexibility, selectivity]
-    T -. does not entail .-> P[Phenomenal consciousness]
+    C[Runtime compatibility] --> I[Input-specific transport]
+    I --> R[Reliable J-space measurement]
+    R --> W[Workspace-function experiments]
+    W --> G[General functional account]
+    G -. does not entail .-> P[Phenomenal consciousness]
 ```
 
-Each arrow needs its own evidence. The bounded runtime is compatible, but the
-2026-07-31 pilot left input-specific transport unresolved: the sensitivity floor
-was positive while the required primary-floor inference was undefined.
+Each arrow needs new evidence. A good result cannot leap over a missing rung.
+That discipline is not pessimism. It is how an attractive picture becomes a
+scientific instrument.
 
-## Why broken maps are useful
+## The question J-space cannot answer alone
 
-A broken map preserves selected geometric properties of the fitted Jacobian but
-scrambles the relationship between its directions and the model's learned
-computation. If fitted and broken maps behave the same, a readable output may come
-from broad geometry rather than learned transport.
+Suppose the lens eventually passes confirmation. We would then have a better way
+to observe information that is poised for verbal and flexible use. But a readable
+representation is still not necessarily a model of a world.
 
-Using multiple broken-map draws tests whether a result depends on one convenient
-scramble. Using multiple wrong-activation donors tests whether it depends on one
-convenient contrast. Crossing every donor with every map separates these two
-sources of variation.
+A world model must keep track of relations: what caused what, what remains when it
+is out of view, what an action will change, and which imagined future is worth
+pursuing. That harder question is why [[Why IWMT Matters]] comes next.
 
-## What would count as progress
+## Sources
 
-The excluded-input compatibility smoke and 20-prompt pilot have now completed.
-The next scientific progress would be a preregistered resolution of the
-primary-floor category-coverage failure, followed only if justified by a
-separately authorized run. A fitted-over-broken interaction must survive the
-required prompt floors and dependence-aware uncertainty before this project can
-claim a stable measurement path.
-
-Even that would validate the measurement path, not the whole global-workspace
-hypothesis. Later experiments would still need to examine report, modulation,
-reasoning, flexible generalization, and selectivity separately.
-
-## Known limitations
-
-- A first-order averaged Jacobian is an approximation.
-- Token-indexed directions favor concepts expressible as vocabulary tokens.
-- Sparse decomposition requires a sparsity choice.
-- A feedforward transformer does not reproduce the recurrent broadcast
-  architecture often proposed for biological global workspaces.
-- A convincing readout can still be wrong about why it works.
-
-The project treats these as experimental constraints, not footnotes.
+[1] https://transformer-circuits.pub/2026/workspace/index.html
+[2] https://www.anthropic.com/research/global-workspace

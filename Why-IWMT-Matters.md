@@ -1,122 +1,173 @@
 # Why IWMT Matters
 
-The J-space project uses two sources for two different jobs. Anthropic's
-Jacobian Lens gives us a candidate measurement of verbalizable internal
-representations. Adam Safron's Integrated World Modeling Theory (IWMT) gives us
-questions about what a richer workspace would need to do: integrate a generative
-self/world model, guide action through active inference, carry information
-through a reduced-dimensional bottleneck, support recurrent message passing, and
-maintain spatial, temporal, and causal coherence.
+## A word is not a world
 
-Putting these sources next to each other does not make them equivalent. A
-verbalizable transformer representation is not automatically an integrated world
-model. A workspace-like function is not automatically the recurrent biological
-architecture discussed by IWMT. Neither source, and no experiment in this
-project, establishes phenomenal consciousness.
+Suppose the J-lens reads the word `cup` from inside a model. That may be useful.
+But consider what a world model would have to know:
 
-## What Anthropic contributes
+- the cup is still on the table when no one is looking;
+- tipping it will spill the coffee;
+- a hand can grasp it by the handle;
+- the hot surface may burn skin;
+- moving it now changes what can happen next.
 
-The [Transformer Circuits paper](https://transformer-circuits.pub/2026/workspace/index.html)
-defines the J-lens as a context-averaged Jacobian map. At each layer it estimates
-the first-order effect of an activation on the model's likelihood of producing a
-vocabulary token at the present or a future position. Applying that map to an
-activation produces a ranked, verbalizable token readout.
+The word names an object. The model of the world organizes relations, causes,
+actions, and possible futures.
 
-Anthropic reports that the associated J-space supports verbal report, directed
-modulation, internal reasoning, flexible use, and selective engagement. Its
-[research summary](https://www.anthropic.com/research/global-workspace) also
-describes causal interventions and a contrast between flexible J-space-dependent
-tasks and automatic processing that continues under J-space ablation. The
-[open-source Jacobian Lens](https://github.com/anthropics/jacobian-lens) is the
-third-party instrument foundation. This project can test and extend that
-instrument; it does not claim the method or Anthropic's findings as its own.
+This is the reason **Integrated World Modeling Theory**, or **IWMT**, matters to
+the J-Lab. Adam Safron's theory asks what would be required for an embodied
+system to maintain a coherent model of itself in a world and to use that model in
+perception and action.[3] J-space offers a candidate way to measure a narrow form
+of internal availability.[1] Putting them together does not make them the same
+thing.
 
-## What IWMT contributes
+The controlling distinction is simple:
 
-[Safron (2020)](https://doi.org/10.3389/frai.2020.00030) treats consciousness as
-a question about embodied, integrated generative modeling rather than readout
-alone. IWMT combines ideas from active inference, integrated information, and
-global neuronal workspace theory. Its proposed mechanisms include
-reduced-dimensional representational bottlenecks, recurrent or loopy message
-passing, Bayesian model selection, and models that preserve spatial, temporal,
-and causal coherence for self and world.
+> J-space asks what an internal state is poised to make verbally and flexibly
+> available. IWMT asks how an agent might build and use an integrated,
+> action-guiding world model.
 
-We use those ideas as hypothesis generators. IWMT's biological and phenomenal
-claims are not implementation specifications for a feedforward transformer. A
-software variable named `workspace`, `self`, `ignition`, or `active inference`
-does not verify the theory.
+## What “integrated” is doing in the name
 
-## What Stage 2b actually established
+A pile of accurate facts is not yet an integrated model. Imagine a robot that
+knows these three statements:
 
-The 2026-07-31 Stage 2b pilot tested instrument specificity only. It asked
-whether the fitted Jacobian map advances the model's own target more than a
-geometry-matched broken map, and whether that advantage is specific to the
-correct activation rather than a wrong one.
+```text
+The cup is red.
+The cup is on the table.
+Pushing the cup may spill the coffee.
+```
 
-The pilot completed operationally. Its sensitivity floor showed a positive
-fitted-map-specific interaction at layers 6, 13, 20, and 26 under both 99%
-interval methods. The required primary-floor result was undefined because only
-two arithmetic-completion prompts remained eligible against a preregistered
-minimum of three. Threshold derivation was unavailable and no pilot pass/fail
-decision was emitted.
+If those statements live in isolated compartments, the robot may report each one
+while failing to use them together. It might push the cup while answering
+correctly that pushing causes spills.
 
-That result is evidence of prompt-floor-dependent instrument behavior. It does
-not validate the J-lens as a robust measurement, Anthropic's broader global
-workspace interpretation, IWMT, or consciousness. Confirmation remains blocked.
-See [[Stage 2b Pilot Result]] for the data and custody record.
+Integration means the relations constrain one another. The object's location
+changes which actions are possible. The expected consequence changes which
+action is chosen. The result of the action changes the next prediction.
 
-## Falsifiable bridge experiments
+Safron's IWMT combines ideas from the free-energy principle and active inference,
+global neuronal workspace theory, and integrated information theory.[3] In the
+theory, higher-order and access consciousness involve world models with spatial,
+temporal, and causal coherence, while action and perception participate in
+ongoing cycles of model updating.[3]
 
-These mappings turn theoretical resemblance into experiments that can fail.
-Every row assumes the instrument-specificity problem is resolved first.
+Those are theoretical proposals about biological and embodied systems. They are
+not implementation instructions for a transformer, and they are not established
+by naming a software field `workspace`, `self`, or `active_inference`.
 
-| Question | Test | Null or failure condition |
+## Five demands a world model makes
+
+IWMT is useful here because it keeps five hard questions in view.
+
+### 1. Coherence
+
+Can the system preserve who did what to whom, where it happened, when it happened,
+and what caused the change?
+
+A bag of words may contain `cat`, `mouse`, and `chased` while losing whether the
+cat chased the mouse or the mouse chased the cat. A world model must preserve the
+relation.
+
+### 2. Action-perception coupling
+
+Does the model merely describe a scene, or can it choose an action, observe the
+consequence, and revise itself?
+
+Active inference treats perception and action as parts of a coupled process. The
+system samples the world partly to resolve uncertainty and partly to reach
+preferred states.[3] For J-Lab purposes, that becomes a testable question about
+whether a measured internal state predicts or causally redirects information
+seeking.
+
+### 3. A bottleneck
+
+A living system cannot make every signal globally important at once. A bottleneck
+forces selection. The scientific question is not whether a vector is small. It is
+whether limited access creates measurable competition and selective downstream
+use.
+
+### 4. Recurrence
+
+Biological workspace theories often emphasize recurrent or re-entrant dynamics:
+information is not merely passed forward once, but returned, revised, and
+stabilized across interacting processes.[3]
+
+A standard transformer does not reproduce that biological architecture.[1] If a
+language model externalizes an intermediate result and later consumes it again,
+we can study a functional loop. We must not quietly rename that loop as the same
+mechanism found in a brain.
+
+### 5. Counterfactual depth
+
+A useful world model can ask, “What happens if I do this instead?” It represents
+possible futures that have not occurred. Safron's account gives counterfactual
+modeling an important role in access, selfhood, and action.[3]
+
+For a language model, the relevant experiment would not be whether it can write
+the words “I considered another plan.” It would be whether an unspoken plan can
+be measured before the choice and whether changing that plan selectively changes
+the later action.
+
+## Where J-space could meet IWMT
+
+The bridge must be built from experiments, not resemblance. A token direction
+that sounds world-like is not evidence of world modeling. A software oscillator
+that resembles a brain rhythm is not a neural rhythm. An attractive analogy can
+suggest a test, but it cannot pass the test.
+
+Here are five bridge experiments that could fail cleanly, after the J-space
+instrument itself is validated:
+
+| Question | Experiment | Result that would count against it |
 |---|---|---|
-| **Broadcast versus matched non-J-space directions** | Intervene on one preregistered J-space feature and equally sized, geometry-matched non-J-space directions; measure causal use by several independent downstream tasks. | J-space affects no more consumers than matched directions, or effects reduce to activation magnitude. |
-| **Flexible versus automatic access** | Use the same content in practiced continuation and novel reasoning tasks; ablate or swap its J-space coordinate while holding surface input fixed. | Both task types change equally, or neither depends specifically on J-space. |
-| **Ignition under ambiguity** | Present graded ambiguous evidence, preregister an entry measure, and test whether one representation enters abruptly and suppresses competitors near a decision point. | Access changes smoothly, depends on an arbitrary threshold, or matched non-J-space features show the same transition. |
-| **Limited capacity** | Increase the number of independently relevant concepts while holding prompt length and activation budget fixed; measure competition, displacement, and downstream use. | No selective capacity limit appears, or degradation is fully explained by context length or general task difficulty. |
-| **Relational synergy** | Compare relation-aware J-space representations with bags of the same token concepts, role permutations, and relation-shuffled controls on tasks where roles determine the answer. | Token identity alone predicts behavior, or relation interventions do not generalize to held-out structures. |
-| **Spatiotemporal and causal coherence** | Track preregistered J-space trajectories in worlds with controlled spatial, temporal, and causal constraints; compare relation-aware trajectory models with rank-only and shuffled-trajectory baselines. | Coherence scores do not predict violations or future states beyond lexical and recency controls. |
-| **Information-seeking active inference** | In a bounded action-perception task, test whether J-space uncertainty and expected discrimination predict which observation the model requests; intervene on the candidate belief before query choice. | Query choice is explained by output entropy or prompt cues, and belief intervention does not redirect information seeking. |
-| **Counterfactual plans** | Use branching tasks where an unspoken intermediate plan predicts later actions; swap the plan before the branch and compare with answer-vector and matched-direction controls. | The plan appears only after the action is determined, or interventions do not change the later action selectively. |
-| **Self-model/access dissociation** | Compare base, post-trained, and controlled persona conditions on identical access tasks; manipulate explicit self-model records separately from J-space content. | Self markers and access cannot be dissociated, or all changes reduce to prompt wording and recent tokens. Self-report is never the ground truth for experience. |
-| **Multimodal action generalization** | In a model with non-text input or action outputs, test whether one measured representation transfers across verbal report, visual choice, and action while vocabulary-specific controls fail. | Effects remain confined to token output, or apparent transfer is explained by a shared verbal label. |
+| **Broadcast** | Intervene on one preregistered J-space feature and on equally sized matched non-J-space directions; test several independent downstream tasks. | J-space affects no more consumers than matched directions, or the effect reduces to vector magnitude. |
+| **Relational coherence** | Compare relation-aware J-space states with bags of the same concepts and role-shuffled controls. | Token identity predicts behavior just as well, or relation interventions fail on held-out structures. |
+| **Information seeking** | In a bounded action-perception task, test whether J-space uncertainty predicts which observation the model requests. | Output entropy or prompt wording explains the request, and intervention does not redirect it. |
+| **Counterfactual plans** | Measure an unspoken plan before a branch, then swap it using matched controls. | The plan appears only after the action is settled, or the swap has no selective effect. |
+| **Limited access** | Increase independently relevant candidate contents while holding prompt length and activation budget fixed. | No selective capacity limit appears, or ordinary task difficulty explains all degradation. |
 
-## Order of work
+A later page adds the missing competitor: [[Thoughtseeds, IWMT, and the J-space Research Horizon|Thoughtseeds-IWMT-and-the-J-space-Research-Horizon]]. If several candidate contents are active, can a J-space measurement help predict which one wins broader access?
 
-1. Resolve Stage 2b's primary-floor category-coverage failure without tuning the
-   rule to the observed sensitivity result.
-2. Obtain a robust, separately authorized instrument result before treating
-   J-space values as validated observations.
-3. Preregister one bridge hypothesis at a time with matched controls, holdouts,
-   and an explicit failure rule.
-4. Keep functional access, world-model organization, and phenomenal
-   consciousness as separate claim levels.
+## Why the instrument comes first
 
-The practical reason IWMT matters is that it prevents a readable representation
-from becoming the end of the story. It directs attention toward integration,
-coherence, action, recurrence, and counterfactual control. The reason Stage 2b
-matters is that none of those questions are interpretable until the measurement
-itself survives specificity controls.
+It is tempting to jump directly to the grand question: does the model have an
+integrated inner world?
 
-## References
+But suppose the thermometer is affected more by sunlight than temperature. A
+beautiful theory of weather will not rescue the readings. First we shade the
+thermometer, compare it with controls, and learn when it lies.
 
-Gurnee, W., Sofroniew, N., Pearce, A., Piotrowski, M., Kauvar, I., Chen, R.,
-Soligo, A., Bogdan, P., Ong, E., Wang, R., Thompson, B., Abrahams, D.,
-Kantamneni, S., Ameisen, E., Batson, J., & Lindsey, J. (2026). Verbalizable
-representations form a global workspace in language models. *Transformer
-Circuits Thread*. https://transformer-circuits.pub/2026/workspace/index.html
+The J-Lab's Stage 2b controls serve that role. The
+[[Journal 2026-08-19: 200-Prompt Pilot|Journal-2026-08-19-200-Prompt-Pilot]]
+records broad positive pilot effects on both measurement floors. The
+[[Journal 2026-08-20: Confirmation Circular Gate|Journal-2026-08-20-Confirmation-Circular-Gate]]
+records that the confirmation code moved its own passing bar by re-deriving
+thresholds from the confirmation data. Therefore no valid confirmation verdict
+exists.
 
-Anthropic. (2026, July 6). *A global workspace in language models*.
-https://www.anthropic.com/research/global-workspace
+This page directly accessed those journal documents, not the retained runtime
+artifact. It uses them as attributed local records. The exact status is:
 
-Anthropic. (2026). *Jacobian Lens: Companion code for the global workspace
-interpretability paper* [Computer software]. GitHub.
-https://github.com/anthropics/jacobian-lens
+- **Promising:** a larger pilot journal reports broad input-specific effects.
+- **Unconfirmed:** the confirmatory gate was circular.
+- **Unauthorized by this prose:** no new runtime execution or artifact access.
+- **Unresolved:** whether validated J-space measurements track any IWMT-relevant
+  function.
 
-Safron, A. (2020). An integrated world modeling theory (IWMT) of consciousness:
-Combining integrated information and global neuronal workspace theories with
-the free energy principle and active inference framework; toward solving the
-hard problem and characterizing agentic causation. *Frontiers in Artificial
-Intelligence, 3*, Article 30. https://doi.org/10.3389/frai.2020.00030
+## The practical value of IWMT
+
+IWMT prevents the project from mistaking a readable internal word for a world.
+It keeps asking whether the representation participates in coherent relations,
+action, recurrence, selection, and counterfactual control.
+
+J-space, if validated, could give us a flashlight. IWMT tells us not to confuse
+the flashlight with the room.
+
+The next question is what might compete to enter the beam. That is where
+Thoughtseeds become experimentally useful.
+
+## Sources
+
+[1] https://transformer-circuits.pub/2026/workspace/index.html
+[3] https://doi.org/10.3389/frai.2020.00030
