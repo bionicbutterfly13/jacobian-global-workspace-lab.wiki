@@ -32,6 +32,14 @@ connected explanatory prose, inline scholarly links, exact local journal links,
 and explicit attribution when a claim comes from a derivative journal rather
 than direct artifact access.
 
+A delayed read-only audit of the predecessor pages arrived after initial
+publication. Most findings had already been resolved by the rewrite. Two
+still-relevant source corrections were applied: Anthropic's fifth property now
+uses its exact label, `selectivity`; and the J-lens explanation now states the
+averaging positions, final normalization and unembedding, and the sparsity-budget
+condition in the paper's J-space formalization. IWMT is explicitly described as
+a proposed synthesis rather than a settled implementation mechanism.
+
 ## External sources accessed
 
 The following identified sources were accessed through direct URL retrieval with

@@ -21,8 +21,12 @@ The useful question is functional, not mystical:
 
 Anthropic reports evidence for a small set of language-model representations
 with five such properties: verbal report, directed modulation, internal
-reasoning, flexible generalization, and selective engagement.[1][2] The authors
+reasoning, flexible generalization, and selectivity.[1][2] The authors
 call the relevant representational subspace **J-space**.
+
+Those are findings reported by the source paper. The J-Lab does not import them
+as validation of its own instrument. It first asks whether its fitted readout is
+reliably specific to the internal activation being measured.
 
 They explicitly separate this functional proposal from phenomenal consciousness,
 the felt fact that there is something it is like to have an experience.[1] The
@@ -51,27 +55,34 @@ The **Jacobian Lens**, or J-lens, asks a precise counterfactual question:
 > change?
 
 The mathematical object that answers that first-order question is a **Jacobian**,
-a table of local sensitivities. Anthropic averages these sensitivities across
-contexts to build a layer-specific map. Applying the map to an activation and
-then translating the result through the model's vocabulary produces a ranked
-list of words.[1]
+a table of local sensitivities. The source method averages these sensitivities
+over prompts, source positions, and destination positions at the same or a later
+point in the sequence. Composing the averaged map with the model's final
+normalization and vocabulary unembedding estimates effects on present and future
+token scores.[1]
 
 In compact form:
 
 ```text
-intermediate activation
+intermediate activation at one source position
         ↓
 context-averaged Jacobian map
         ↓
-change in later token scores
+model normalization and vocabulary unembedding
         ↓
-ranked verbalizable readout
+estimated change in present and future token scores
 ```
 
 That readout is not a transcript of a hidden sentence. It is a first-order
 estimate of which verbal concepts the intermediate state is positioned to affect.
 The approximation matters: averaging can erase context, a first-order map can
 miss nonlinear effects, and vocabulary words favor what can be named with tokens.
+
+The paper's sparse-frame formalization makes **J-space** more specific than “all
+readable activity.” For a chosen sparsity budget `k`, it considers activation
+components expressible as non-negative combinations of at most `k` token-indexed
+J-lens directions.[1] The choice of `k` is part of the measurement definition,
+not a fact discovered without assumptions.
 
 ## The mind-reader problem
 

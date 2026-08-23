@@ -46,11 +46,11 @@ Integration means the relations constrain one another. The object's location
 changes which actions are possible. The expected consequence changes which
 action is chosen. The result of the action changes the next prediction.
 
-Safron's IWMT combines ideas from the free-energy principle and active inference,
-global neuronal workspace theory, and integrated information theory.[3] In the
-theory, higher-order and access consciousness involve world models with spatial,
-temporal, and causal coherence, while action and perception participate in
-ongoing cycles of model updating.[3]
+Safron's IWMT is a proposed synthesis of ideas from the free-energy principle and
+active inference, global neuronal workspace theory, and integrated information
+theory.[3] It proposes that higher-order and access consciousness involve world
+models with spatial, temporal, and causal coherence, while action and perception
+participate in ongoing cycles of model updating.[3]
 
 Those are theoretical proposals about biological and embodied systems. They are
 not implementation instructions for a transformer, and they are not established
