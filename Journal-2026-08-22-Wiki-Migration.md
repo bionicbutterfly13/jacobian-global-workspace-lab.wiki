@@ -21,14 +21,18 @@ already carried corrections, added provenance, expanded Thoughtseed lineage
 coverage, or newer journal navigation. The newer J-Lab versions were preserved
 rather than overwritten.
 
-The complete canonical `docs/wiki/` page set was prepared for publication to the
-separate `bionicbutterfly13/jacobian-global-workspace-lab.wiki.git` repository.
-Links that still targeted the Daedalus Wiki or the historical EvoScientist Pages
-mirror were redirected to the J-Lab Wiki. GitHub rejected the initial git push
-because the Wiki repository does not exist until a signed-in user creates its
-first page. Toggling Wiki enablement through the authenticated GitHub API did not
-create that repository. Publication therefore remains blocked at GitHub's
-first-page gate; no Wiki page is yet published at the destination.
+The complete canonical `docs/wiki/` page set was published to the separate
+`bionicbutterfly13/jacobian-global-workspace-lab.wiki.git` repository at initial
+migration commit `0eb69aa0c0421673773468015748bf0368d2b2cc`. Links that still
+targeted the Daedalus Wiki or the historical EvoScientist Pages mirror were
+redirected to the J-Lab Wiki.
+
+GitHub initially rejected git publication because the Wiki repository did not
+exist until a signed-in user created its first page. Toggling Wiki enablement
+through the authenticated GitHub API did not create the repository. After the
+first-page gate was satisfied manually, the temporary initialization page was
+removed and the complete canonical page set was pushed without retaining a
+duplicate source tree.
 
 ## What did not change
 
