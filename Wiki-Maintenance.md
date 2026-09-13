@@ -74,6 +74,8 @@ Before publishing a Wiki update:
 - `Concepts-and-Relationships.md`: conceptual model and system relationships.
 - `Global-Workspace-and-J-space.md`: theoretical motivation, operational bridge,
   and claim boundaries.
+- `J-space-and-Thoughtseed-Ontology.md`: layer, level, space, candidate trajectory,
+  and typed-observation distinctions.
 - `Stage-2b-Experiment.md`: estimand, controls, floors, and factorial design.
 - `Stage-2b-Pilot-Result.md`: observed pilot result and custody boundary.
 - `Primary-Floor-Decision.md`: live mechanism alternatives and decision gate.

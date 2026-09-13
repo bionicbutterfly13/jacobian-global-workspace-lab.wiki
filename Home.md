@@ -104,6 +104,7 @@ preserving the information the experiment claims to measure.
 - [[Global Workspace and J-space]]
 - [[Why IWMT Matters]]
 - [[Thoughtseeds, IWMT, and the J-space Research Horizon|Thoughtseeds-IWMT-and-the-J-space-Research-Horizon]]
+- [[J-space and Thoughtseed Ontology|J-space-and-Thoughtseed-Ontology]]
 - [[Stage 2b Experiment]]
 - [[Stage 2b Pilot Result]]
 - [[Primary Floor Decision]]
@@ -137,6 +138,7 @@ The Wiki is explanatory. These repository files govern the work:
 - `specs/001-jspace-stage2b/data-model.md`
 - `specs/001-jspace-stage2b/contracts/`
 - `docs/research/jspace-hypothesis-ledger.md`
+- `docs/research/jspace-thoughtseed-ontology.md`
 - `docs/research/jspace-paper-pipeline.md`
 
 When Wiki prose and a governing source disagree, the governing source wins and
